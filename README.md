@@ -1,3 +1,4 @@
+
 # 🎬 Sentimix Intelligence Suite: Classical ML Sentiment Analyser
 
 A production-grade, state-of-the-art Natural Language Processing (NLP) system built for a **College Minor Project**. This system benchmarks classical machine learning algorithms on the **IMDB 50K Dataset** and features cutting-edge extensions that make it stand out from typical student projects.
@@ -149,3 +150,4 @@ Open your browser at **`http://localhost:8501`**.
    - Unlike Logistic Regression, `LinearSVC` does not have a native `predict_proba`. We extract the geometric signed margin distance via `decision_function()` and pass it through a **Platt-scaling logistic sigmoid transformation** $P(y=1) = \frac{1}{1 + e^{-f(x)}}$.
 4. **How does Hinglish sentiment detection work without retraining?**
    - Our architecture uses an intelligent lexical transliteration and normalization layer that maps colloquial Hinglish markers (e.g., *bakwas*, *mast*, *paisa wasool*) to standardized polar tokens before TF-IDF vectorization, preserving semantic intent within the 50k vocabulary.
+
