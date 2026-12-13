@@ -16,14 +16,22 @@ import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
-# Automatically download required NLTK datasets if not already present
-REQUIRED_NLTK_PACKAGES = ['stopwords', 'wordnet', 'omw-1.4', 'punkt', 'punkt_tab']
-for pkg in REQUIRED_NLTK_PACKAGES:
+# Efficiently check and download required NLTK datasets only if missing
+REQUIRED_NLTK_PACKAGES = [
+    ('corpora/stopwords', 'stopwords'),
+    ('corpora/wordnet', 'wordnet'),
+    ('corpora/omw-1.4', 'omw-1.4'),
+    ('tokenizers/punkt', 'punkt'),
+    ('tokenizers/punkt_tab', 'punkt_tab')
+]
+for res_path, pkg in REQUIRED_NLTK_PACKAGES:
     try:
-        nltk.download(pkg, quiet=True)
-    except Exception as e:
-        # Fallback if download fails silently
-        pass
+        nltk.data.find(res_path)
+    except LookupError:
+        try:
+            nltk.download(pkg, quiet=True)
+        except Exception:
+            pass
 
 # Initialize WordNet lemmatizer
 lemmatizer = WordNetLemmatizer()
